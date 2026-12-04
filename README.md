@@ -1,5 +1,7 @@
 # OS Lab: CPU Scheduling and Banker's Algorithm
 
+**Source code:** <https://github.com/robroi-neo/cs19-2ndLab>
+
 Two Python console programs:
 
 | File | What it does |
