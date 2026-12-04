@@ -1,0 +1,65 @@
+########## Example 1: SAFE state ##########
+============================================================
+  BANKER'S ALGORITHM - SAFE STATE CHECKER
+============================================================
+Enter number of processes: 5
+Enter number of resources: 3
+
+Enter the Allocation matrix (3 values per row):
+  P0: 0 1 0
+  P1: 2 0 0
+  P2: 3 0 2
+  P3: 2 1 1
+  P4: 0 0 2
+
+Enter the Maximum matrix (3 values per row):
+  P0: 7 5 3
+  P1: 3 2 2
+  P2: 9 0 2
+  P3: 2 2 2
+  P4: 4 3 3
+
+Enter Available resources (3 values): 3 3 2
+
+Need Matrix:
+P0: [7, 4, 3]
+P1: [1, 2, 2]
+P2: [6, 0, 0]
+P3: [0, 1, 1]
+P4: [4, 3, 1]
+
+System is in a Safe State.
+Safe Sequence: P1 → P3 → P4 → P0 → P2
+
+########## Example 2: UNSAFE state ##########
+============================================================
+  BANKER'S ALGORITHM - SAFE STATE CHECKER
+============================================================
+Enter number of processes: 5
+Enter number of resources: 3
+
+Enter the Allocation matrix (3 values per row):
+  P0: 0 1 0
+  P1: 2 0 0
+  P2: 3 0 3
+  P3: 2 1 1
+  P4: 0 0 2
+
+Enter the Maximum matrix (3 values per row):
+  P0: 7 5 3
+  P1: 3 2 2
+  P2: 9 0 4
+  P3: 2 2 2
+  P4: 5 3 3
+
+Enter Available resources (3 values): 1 0 0
+
+Need Matrix:
+P0: [7, 4, 3]
+P1: [1, 2, 2]
+P2: [6, 0, 1]
+P3: [0, 1, 1]
+P4: [5, 3, 1]
+
+System is in an Unsafe State.
+No safe sequence exists.

@@ -1,0 +1,130 @@
+============================================================
+  CPU SCHEDULING SIMULATOR
+============================================================
+Enter number of processes: 5
+
+P1:
+  Arrival time of P1: 0
+  Burst time of P1: 5
+
+P2:
+  Arrival time of P2: 1
+  Burst time of P2: 3
+
+P3:
+  Arrival time of P3: 2
+  Burst time of P3: 1
+
+P4:
+  Arrival time of P4: 3
+  Burst time of P4: 2
+
+P5:
+  Arrival time of P5: 4
+  Burst time of P5: 3
+
+Choose a scheduling algorithm:
+  1. First Come First Serve (FCFS)        [Non-Preemptive]
+  2. Shortest Job First (SJF)             [Non-Preemptive]
+  3. Round Robin (RR)                     [Preemptive]
+  4. Shortest Remaining Time First (SRTF) [Preemptive]
+  5. Run ALL algorithms
+  6. Enter new processes
+  0. Exit
+Enter choice: 5
+Enter time quantum for Round Robin: 2
+
+============================================================
+  FIRST COME FIRST SERVE (Non-Preemptive)
+============================================================
+
+Gantt Chart:
++------+------+------+------+------+
+|  P1  |  P2  |  P3  |  P4  |  P5  |
++------+------+------+------+------+
+0      5      8      9      11     14
+
+Process     AT   BT    CT   TAT    WT
+-------------------------------------
+P1           0    5     5     5     0
+P2           1    3     8     7     4
+P3           2    1     9     7     6
+P4           3    2    11     8     6
+P5           4    3    14    10     7
+-------------------------------------
+Average Waiting Time    : 4.60
+Average Turnaround Time : 7.40
+
+============================================================
+  SHORTEST JOB FIRST (Non-Preemptive)
+============================================================
+
+Gantt Chart:
++------+------+------+------+------+
+|  P1  |  P3  |  P4  |  P2  |  P5  |
++------+------+------+------+------+
+0      5      6      8      11     14
+
+Process     AT   BT    CT   TAT    WT
+-------------------------------------
+P1           0    5     5     5     0
+P2           1    3    11    10     7
+P3           2    1     6     4     3
+P4           3    2     8     5     3
+P5           4    3    14    10     7
+-------------------------------------
+Average Waiting Time    : 4.00
+Average Turnaround Time : 6.80
+
+============================================================
+  ROUND ROBIN (Preemptive, Quantum = 2)
+============================================================
+
+Gantt Chart:
++------+------+------+------+------+------+------+------+------+
+|  P1  |  P2  |  P3  |  P1  |  P4  |  P5  |  P2  |  P1  |  P5  |
++------+------+------+------+------+------+------+------+------+
+0      2      4      5      7      9      11     12     13     14
+
+Process     AT   BT    CT   TAT    WT
+-------------------------------------
+P1           0    5    13    13     8
+P2           1    3    12    11     8
+P3           2    1     5     3     2
+P4           3    2     9     6     4
+P5           4    3    14    10     7
+-------------------------------------
+Average Waiting Time    : 5.80
+Average Turnaround Time : 8.60
+
+============================================================
+  SHORTEST REMAINING TIME FIRST (Preemptive SJF)
+============================================================
+
+Gantt Chart:
++------+------+------+------+------+------+------+
+|  P1  |  P2  |  P3  |  P2  |  P4  |  P5  |  P1  |
++------+------+------+------+------+------+------+
+0      1      2      3      5      7      10     14
+
+Process     AT   BT    CT   TAT    WT
+-------------------------------------
+P1           0    5    14    14     9
+P2           1    3     5     4     1
+P3           2    1     3     1     0
+P4           3    2     7     4     2
+P5           4    3    10     6     3
+-------------------------------------
+Average Waiting Time    : 3.00
+Average Turnaround Time : 5.80
+
+Choose a scheduling algorithm:
+  1. First Come First Serve (FCFS)        [Non-Preemptive]
+  2. Shortest Job First (SJF)             [Non-Preemptive]
+  3. Round Robin (RR)                     [Preemptive]
+  4. Shortest Remaining Time First (SRTF) [Preemptive]
+  5. Run ALL algorithms
+  6. Enter new processes
+  0. Exit
+Enter choice: 0
+Goodbye!
