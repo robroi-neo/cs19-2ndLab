@@ -32,11 +32,9 @@ python bankers_algorithm.py
    | Option | Algorithm | Type |
    |--------|-----------|------|
    | 1 | First Come First Serve (FCFS) | Non-preemptive |
-   | 2 | Shortest Job First (SJF) | Non-preemptive |
-   | 3 | Round Robin (RR) | Preemptive (asks for the **time quantum**) |
-   | 4 | Shortest Remaining Time First (SRTF) | Preemptive |
-   | 5 | Run all four | |
-   | 6 | Enter a new set of processes | |
+   | 2 | Round Robin (RR) | Preemptive (asks for the **time quantum**) |
+   | 3 | Run both | |
+   | 4 | Enter a new set of processes | |
    | 0 | Exit | |
 
 Formulas:
@@ -47,7 +45,7 @@ Formulas:
 Notes:
 
 - When the CPU has nothing to run, the Gantt chart shows an `IDLE` block.
-- Ties are broken by earlier arrival time, then by lower process number.
+- FCFS: processes that arrive at the same time run in process-number order.
 - Round Robin: a process that arrives during a time slice joins the ready queue before the process that was just preempted.
 
 ### Banker's Algorithm
@@ -64,7 +62,7 @@ The program then prints the Need matrix (Need = Max − Allocation), says whethe
 | File | Contents |
 |------|----------|
 | `cpu_scheduling_sample_input.txt` | Sample input for the scheduler, one value per line |
-| `cpu_scheduling_sample_output.txt` | Output of all four algorithms for that input (quantum = 2) |
+| `cpu_scheduling_sample_output.txt` | Output of both algorithms for that input (quantum = 2) |
 | `bankers_sample_output.txt` | Banker's output for a SAFE example (sequence `P1 → P3 → P4 → P0 → P2`) and an UNSAFE example |
 
 To replay the scheduling sample without typing it in:

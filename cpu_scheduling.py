@@ -1,32 +1,6 @@
-"""
-CPU Scheduling Simulator
-========================
-Simulates four CPU scheduling algorithms:
-
-  Non-Preemptive:
-    1. First Come First Serve (FCFS)
-    2. Shortest Job First (SJF, non-preemptive)
-
-  Preemptive:
-    3. Round Robin (RR)
-    4. Shortest Remaining Time First (SRTF, preemptive SJF)
-
-For each algorithm the program prints:
-  - A Gantt chart (execution order of processes, including idle time)
-  - A per-process table (AT, BT, CT, TAT, WT)
-  - Average Waiting Time and Average Turnaround Time
-
-Formulas used:
-  Turnaround Time (TAT) = Completion Time (CT) - Arrival Time (AT)
-  Waiting Time    (WT)  = Turnaround Time (TAT) - Burst Time (BT)
-"""
-
 from collections import deque
 
-
-# ----------------------------------------------------------------------
 # Input helpers
-# ----------------------------------------------------------------------
 
 def read_int(prompt, minimum=0):
     """Keep asking until the user types a whole number >= minimum."""
@@ -96,35 +70,6 @@ def fcfs(processes):
     return timeline, completion
 
 
-def sjf_non_preemptive(processes):
-    """Shortest Job First (non-preemptive).
-    Whenever the CPU becomes free, choose the arrived process with the
-    smallest burst time and let it run to completion."""
-    remaining = list(processes)
-    time = 0
-    timeline, completion = [], {}
-
-    while remaining:
-        # Processes that have arrived by the current time
-        ready = [p for p in remaining if p["arrival"] <= time]
-
-        if not ready:
-            # Nothing ready: jump forward to the next arrival (CPU idle)
-            next_arrival = min(p["arrival"] for p in remaining)
-            add_segment(timeline, "IDLE", time, next_arrival)
-            time = next_arrival
-            continue
-
-        # Pick shortest burst; ties -> earlier arrival -> lower PID
-        p = min(ready, key=lambda x: (x["burst"], x["arrival"], int(x["pid"][1:])))
-        add_segment(timeline, p["pid"], time, time + p["burst"])
-        time += p["burst"]
-        completion[p["pid"]] = time
-        remaining.remove(p)
-
-    return timeline, completion
-
-
 def round_robin(processes, quantum):
     """Round Robin (preemptive).
     Each process runs for at most `quantum` time units, then goes to the
@@ -175,49 +120,12 @@ def round_robin(processes, quantum):
     return timeline, completion
 
 
-def srtf(processes):
-    """Shortest Remaining Time First (preemptive SJF).
-    Simulated one time unit at a time: at every tick, the arrived process
-    with the least remaining burst time gets the CPU. A newly arrived
-    shorter job therefore preempts the running one."""
-    remaining = {p["pid"]: p["burst"] for p in processes}
-    time = 0
-    timeline, completion = [], {}
-
-    while len(completion) < len(processes):
-        ready = [p for p in processes
-                 if p["arrival"] <= time and remaining[p["pid"]] > 0]
-
-        if not ready:
-            # CPU idle for one time unit
-            add_segment(timeline, "IDLE", time, time + 1)
-            time += 1
-            continue
-
-        # Least remaining time; ties -> earlier arrival -> lower PID
-        p = min(ready, key=lambda x: (remaining[x["pid"]], x["arrival"], int(x["pid"][1:])))
-        add_segment(timeline, p["pid"], time, time + 1)
-        time += 1
-        remaining[p["pid"]] -= 1
-
-        if remaining[p["pid"]] == 0:
-            completion[p["pid"]] = time
-
-    return timeline, completion
-
-
 # ----------------------------------------------------------------------
 # Output helpers
 # ----------------------------------------------------------------------
 
 def print_gantt_chart(timeline):
-    """Draw an ASCII Gantt chart such as:
-
-        +------+------+------+
-        |  P1  |  P2  |  P3  |
-        +------+------+------+
-        0      5      8      12
-    """
+    """Draw an ASCII Gantt chart"""
     # Width of each box: wide enough for its label and its start time
     widths = [max(len(label), len(str(start))) + 4 for label, start, _ in timeline]
 
@@ -275,43 +183,34 @@ def main():
 
     while True:
         print("\nChoose a scheduling algorithm:")
-        print("  1. First Come First Serve (FCFS)        [Non-Preemptive]")
-        print("  2. Shortest Job First (SJF)             [Non-Preemptive]")
-        print("  3. Round Robin (RR)                     [Preemptive]")
-        print("  4. Shortest Remaining Time First (SRTF) [Preemptive]")
-        print("  5. Run ALL algorithms")
-        print("  6. Enter new processes")
+        print("  1. First Come First Serve (FCFS) [Non-Preemptive]")
+        print("  2. Round Robin (RR)              [Preemptive]")
+        print("  3. Run BOTH algorithms")
+        print("  4. Enter new processes")
         print("  0. Exit")
         choice = input("Enter choice: ").strip()
 
         if choice == "0":
             print("Goodbye!")
             break
-        elif choice == "6":
+        elif choice == "4":
             processes = read_processes()
             continue
-        elif choice not in {"1", "2", "3", "4", "5"}:
+        elif choice not in {"1", "2", "3"}:
             print("  Invalid choice, try again.")
             continue
 
         # Only ask for the time quantum when Round Robin will run
         quantum = None
-        if choice in {"3", "5"}:
+        if choice in {"2", "3"}:
             quantum = read_int("Enter time quantum for Round Robin: ", minimum=1)
 
-        if choice in {"1", "5"}:
+        if choice in {"1", "3"}:
             print_results("FIRST COME FIRST SERVE (Non-Preemptive)",
                           processes, *fcfs(processes))
-        if choice in {"2", "5"}:
-            print_results("SHORTEST JOB FIRST (Non-Preemptive)",
-                          processes, *sjf_non_preemptive(processes))
-        if choice in {"3", "5"}:
+        if choice in {"2", "3"}:
             print_results(f"ROUND ROBIN (Preemptive, Quantum = {quantum})",
                           processes, *round_robin(processes, quantum))
-        if choice in {"4", "5"}:
-            print_results("SHORTEST REMAINING TIME FIRST (Preemptive SJF)",
-                          processes, *srtf(processes))
-
 
 if __name__ == "__main__":
     try:
